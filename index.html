@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Blackjack — Last One Standing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-noise"></div>
+
+  <!-- Setup screen -->
+  <section id="setup" class="screen active">
+    <div class="glass setup-card">
+      <h1 class="title">Blackjack</h1>
+      <p class="subtitle">Last one with credits wins. No real money, just bragging rights.</p>
+
+      <div class="field">
+        <label>Players</label>
+        <div class="seg" id="mode-seg">
+          <button class="seg-btn active" data-mode="solo">Solo vs Bots</button>
+          <button class="seg-btn" data-mode="local">Pass &amp; Play</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>How many at the table</label>
+        <div class="seg count-seg" id="count-seg">
+          <button class="seg-btn" data-count="2">2</button>
+          <button class="seg-btn active" data-count="3">3</button>
+          <button class="seg-btn" data-count="4">4</button>
+          <button class="seg-btn" data-count="5">5</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Starting credits</label>
+        <div class="seg" id="credits-seg">
+          <button class="seg-btn" data-credits="50">50</button>
+          <button class="seg-btn active" data-credits="100">100</button>
+          <button class="seg-btn" data-credits="200">200</button>
+        </div>
+      </div>
+
+      <div id="names-wrap" class="names-wrap hidden"></div>
+
+      <button class="btn-primary" id="start-btn">Deal me in</button>
+    </div>
+  </section>
+
+  <!-- Game screen -->
+  <section id="game" class="screen">
+    <header class="top-bar glass">
+      <div class="pot">
+        <span class="pot-label">Pot</span>
+        <span class="pot-value" id="pot-value">0</span>
+      </div>
+      <div class="round-info">
+        <span id="round-label">Round 1</span>
+      </div>
+      <button class="icon-btn" id="quit-btn" title="Quit">✕</button>
+    </header>
+
+    <div class="players" id="players"></div>
+
+    <div class="dealer-zone glass">
+      <div class="zone-label">Dealer</div>
+      <div class="hand" id="dealer-hand"></div>
+      <div class="hand-total" id="dealer-total"></div>
+    </div>
+
+    <div class="action-bar glass" id="action-bar">
+      <div class="turn-label" id="turn-label">Your turn</div>
+      <div class="actions">
+        <button class="btn-action" id="hit-btn">Hit</button>
+        <button class="btn-action" id="stand-btn">Stand</button>
+      </div>
+      <div class="bet-row" id="bet-row">
+        <span>Bet:</span>
+        <button class="chip-btn" data-bet="-5">−5</button>
+        <span class="bet-value" id="bet-value">10</span>
+        <button class="chip-btn" data-bet="5">+5</button>
+        <button class="btn-action deal-btn" id="deal-btn">Deal</button>
+      </div>
+    </div>
+
+    <!-- Round result overlay -->
+    <div class="overlay hidden" id="round-overlay">
+      <div class="glass overlay-card">
+        <h2 id="overlay-title">Round over</h2>
+        <div id="overlay-body"></div>
+        <button class="btn-primary" id="next-round-btn">Next round</button>
+      </div>
+    </div>
+
+    <!-- Game over overlay -->
+    <div class="overlay hidden" id="gameover-overlay">
+      <div class="glass overlay-card">
+        <h2 id="gameover-title">Winner!</h2>
+        <div id="gameover-body"></div>
+        <button class="btn-primary" id="play-again-btn">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
